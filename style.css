@@ -1,0 +1,352 @@
+*{
+    box-sizing: border-box;
+}
+
+html, body{
+    --border-radius: 100px;
+    --langa: rgb(144, 203, 238);
+    --reki: rgb(238, 216, 144);
+    --miya: rgb(189, 238, 144);
+    --gutter: 3.125vw 6.25vw; /*This is 3.125% of the viewport width*/
+
+    margin: 0; /*The space around the page */
+    padding: 0;/*The space inside the page and before the elements*/
+    background: black;
+    color: white;
+    font-size:30px;
+    font-family: 'Syne', sans-serif;
+}
+
+h1{
+    font-size: 70px;
+    line-height: 1em;
+    margin: 0;
+}
+
+h2{
+    font-size: 60px;
+    margin: 0;
+}
+
+h2:hover{
+    mix-blend-mode: color-dodge;
+}
+
+a{
+    color: white;
+    text-decoration: none;
+}
+
+section{
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 100px); /*This makes the section take the full height of the viewport */
+    top: 100px;
+    z-index: 2;
+}
+
+section.sticky{
+    position: sticky;
+    margin-top: 100px;
+}
+section.full-screen{
+    height: 100vh;
+    top: 0;
+    margin-top: 0;
+    z-index: 3;
+}
+
+/*navigation section*/
+
+nav{
+    position: fixed;
+    width: 100%;
+    height:100px;
+    top:0;
+    left:0;
+    font-size: 20px;
+    z-index:1;
+}
+
+nav ul{
+    display: flex;
+    align-items: center;/*This vertically centers the items in the nav */
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li{
+    list-style: none; /*This removes the bullet points from the list items */
+    margin-left: 45px; /*This adds space between the list items */
+}
+
+nav ul li a{
+    color: white;
+    text-decoration: none; /*This removes the underline from the links */
+    font-family: 'Space Mono', monospace;
+    transition: color 1s cubic-bezier(.77, .28, .42, .93); /*This makes the transform change smoothly over 2 seconds*/
+}
+
+nav ul li a:hover{ /*It will only affect when the user hovers (the mouse is over the element)*/
+    color: var(--langa);
+}
+
+/*about section*/
+
+section.about{
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 400px;
+    box-sizing: border-box;
+}
+
+section.about .empty{
+    flex-basis: 37.5vw;
+    background: rgb(199, 197, 197);
+    border-radius: var(--border-radius); /* This rounds the corners of the empty div */
+    padding:0;
+    transition: background-color 1.5s cubic-bezier(.77, .28, .42, .93), flex-basis 1.5s cubic-bezier(0,.83,.43,.89); /*This makes the background change smoothly over 2 seconds*/
+} 
+
+section.about .empty:hover{
+    background-color:blanchedalmond;
+}
+
+
+section.about article{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+section.about article .title{
+    flex: 1;
+    display: flex;
+    align-items: flex-end; /*This aligns the text to bottom*/
+    background: rgb(161, 210, 228);
+    border-radius: var(--border-radius);
+    padding: var(--gutter);
+    transition: filter 1.5s cubic-bezier(.77, .28, .42, .93), color 1.5s cubic-bezier(.77, .28, .42, .93), flex-basis 1.5s cubic-bezier(0,.83,.43,.89);;
+}
+
+section.about article .title:hover{
+    filter: hue-rotate(120deg);
+    color:rgb(239, 252, 247);
+}
+
+section.about article .description{
+    flex: 1;
+    display: flex;
+    font-size: 25px;
+    align-items: center;
+    background: rgb(235, 154, 154);
+    border-radius: var(--border-radius);
+    padding: var(--gutter);
+    color: black;
+    transition: background-color 1.5s cubic-bezier(.77, .28, .42, .93);
+}
+
+section.about article .description:hover{
+    background-color: rgb(230, 189, 208);
+}
+
+/*services section*/
+
+/* Remove fixed height for service sections */
+section.service {
+    height: auto;
+}
+
+
+section.service article{
+    display: flex;
+    width: 100%;
+}
+
+section.service figure{
+    display: flex;
+    align-items: center;
+    justify-content: center; /* This centers the image within the figure */
+    flex-basis: 56.25vw;
+    margin: 0;
+    background: rgb(189, 238, 144);
+    border-radius: var(--border-radius);
+    transition: filter 1s cubic-bezier(.77, .28, .42, .93), flex-basis 1.5s cubic-bezier(0,.83,.43,.89); /*This makes the filter change smoothly over 2 seconds*/
+    max-width: 60.5vw; /* This limits the maximum width of the figure */
+}
+
+section.service figure:hover{
+    filter: hue-rotate(40deg);
+}
+
+section.service-css figure:hover{
+    filter: hue-rotate(15deg);
+}
+
+section.service figure img{
+    width: 40%;
+    transition: mix-blend-mode 2s cubic-bezier(.77, .28, .42, .93);
+}
+
+section.service figure img:hover{
+    mix-blend-mode: color-burn;
+}
+
+section.service .text{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    background: rgb(44, 43, 43);
+    padding: var(--gutter);
+    border-radius: var(--border-radius);
+}
+
+section.service .text a{
+    font-family: 'Space Mono', monospace;
+}
+
+section.service .text a:hover{
+    mix-blend-mode: color-dodge;
+}
+
+/*Service section animation*/
+
+section.service-html figure img{
+    animation-name: float;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: cubic-bezier(.77, .28, .42, .93); /*cubic-bezier.com so you can compare animation graphs */
+}
+
+@keyframes float{
+    0% {
+        transform: translateY(-5%)
+    }
+    100%{
+        transform: translateY(5%)
+    }
+}
+
+section.service-css img{
+    animation-name: float;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+    animation-timing-function: cubic-bezier(.77, .28, .42, .93); /*cubic-bezier.com so you can compare animation graphs */
+}
+
+section.service-js img{
+    animation-name: float;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: cubic-bezier(.77, .28, .42, .93); /*cubic-bezier.com so you can compare animation graphs */
+}
+
+/*section service overrides*/
+
+section.service-html figure{
+    background: var(--langa);
+}
+
+section.service-html .text h2,
+section.service-html .text a{
+    color: rgb(231, 180, 223);
+}
+
+section.service-css figure{
+    background: var(--reki);
+}
+
+section.service-css .text h2,
+section.service-css .text a{
+    color: rgb(183, 180, 231);
+}
+
+section.service-js figure{
+    background: var(--miya);
+}
+
+section.service-js .text h2,
+section.service-js .text a{
+    color: rgb(231, 180, 193);
+}
+
+/*contact section*/
+
+section.contact{
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgb(144, 203, 238), rgb(238, 216, 144), rgb(189, 238, 144));
+    border-radius: var(--border-radius);
+    display: flex;
+    mix-blend-mode: hard-light;
+}
+
+section.contact a{
+    font-size: 100px;
+    color: black;
+    font-weight: bold;
+    transition: color 1.5s cubic-bezier(.77, .28, .42, .93); /*This makes the color change smoothly over 2 seconds*/
+    /*will-change: filter; /*This tells the browser to optimize for filter changes*/
+    
+}
+
+section.contact a:hover{ /*It will only affect when the user hovers (the mouse is over the element)*/
+    /*filter: blur(20px);*/
+    color: azure;
+}
+
+/*responsive*/
+
+@media only screen and (max-width: 768px){
+    html, body{
+        --border-radius: 50px;
+        --gutter: 6.25vw; /*This is 6.25% of the viewport width*/
+    }
+
+    section{
+        min-height: unset;
+        height: auto;
+        flex-direction: column;
+        top: 100px;
+    }
+
+    section.service figure img:hover{
+        transform: scale(3);
+    }
+
+    h1{
+        font-size:60px;
+    }
+
+    h2{
+        font-size: 40px;
+    }
+    nav ul li{
+        margin-left: 25px; /*This adds space between the list items */
+    }
+
+    section.service article{
+        flex-direction: column;
+    }
+
+    section.service figure{
+        flex-basis: 25vh;
+    }
+
+    section.service figure img{
+        width: 20%;
+    }
+
+    section.contact a{
+        font-size: 50px;
+        transform: rotate(90deg);
+    }
+}

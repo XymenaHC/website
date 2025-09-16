@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>My Portfolio</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="css/style.css"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/> <!--This makes the website friendly for mobile devices-->
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <section id="about" class="about">
+
+            <div class="empty"></div>
+            <article>
+                <div class="title">
+                    <h1>Xymena Hermosillo</h1>
+                </div>
+                <div class="description">
+                    <p>
+                        Hi! I'm Xymena, a web developer based in Mexico but I plan on living in Canada. My dream is to become a good programmer and work for a good international company. This is my first website and I hope it can improve in the nearby future.
+                    </p>
+                </div>
+            </article>
+            
+        </section>
+
+        <section id="services" class="service service-html sticky">
+
+            <article>
+                <figure>
+                    <img src="img/langa.jpg" alt="Yeti" width="200"/>
+                </figure>
+                <div class="text">
+                    <h2>HTML</h2>
+                    <p>HTML stands for HyperText Markup Language and is the standard markup language used to structure content and create web pages. It uses "tags" within angle brackets to tell a web browser how to display text, images, videos, and other media.</p>
+                    <a href="https://www.w3schools.com/html/">Learn more about HTML</a>
+                </div>
+            </article>
+            
+        </section>
+
+        <section class="service service-css sticky">
+
+            <article>
+                <figure>
+                    <img src="img/reki.jpg" alt="Reki" width="200"/>
+                </figure>
+                <div class="text">
+                    <h2>CSS</h2>
+                    <p>CSS stands for Cascading Style Sheets. It is a stylesheet language used to describe the presentation and styling of a document written in a markup language, most commonly HTML. CSS works by applying rules to specific elements or groups of elements within an HTML document.</p>
+                    <a href="https://www.w3schools.com/css/">Learn more about CSS</a>
+                </div>
+            </article>
+            
+        </section>
+
+        <section class="service service-js sticky">
+
+            <article>
+                <figure>
+                    <img src="img/miya.jpg" alt="Miya" width="200"/>
+                </figure>
+                <div class="text">
+                    <h2>JS</h2>
+                    <p>JavaScript is a scripting or programming language that allows you to implement complex features on web pages, creating dynamic content like displaying timely content updates, interactive maps, animated 2D/3D graphics, scrolling video jukeboxes, etc.</p>
+                    <a href="https://www.w3schools.com/js/">Learn more about JS</a>
+                </div>
+            </article>
+            
+        </section>
+
+        <section id="contact" class="contact full-screen">
+            <a href="mailto:hello@gmail.com">hello@gmail.com</a>
+        </section>
+        
+        <script>
+
+            let emptyElement = document.querySelector('.empty');
+            let titleElement = document.querySelector('.title');
+            let figureElements = document.querySelectorAll('figure');
+
+            window.addEventListener( 'mousemove' , handleMouseMove);
+
+            function handleMouseMove(event){
+                emptyElement.style.flexBasis = event.clientX + 'px';
+                titleElement.style.flexBasis = event.clientY / 2 + 'px';
+
+                figureElements.forEach( function(element){
+                    element.style.flexBasis = window.innerWidth -event.clientX + 'px';
+                })
+            }
+
+        </script>
+
+    </body>
+ </html>
